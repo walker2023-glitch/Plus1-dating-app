@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rexburg Date Ideas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── CSS Variables ──────────────────────────────────────────────── */
+    :root {
+      --cream:   #fdf8f3;
+      --warm-white: #fff9f4;
+      --blush:   #f4a97a;
+      --blush-light: #fde8d8;
+      --rust:    #d96f3a;
+      --sage:    #7aab8a;
+      --sage-light: #d6ede0;
+      --charcoal:#2c2a28;
+      --muted:   #7a7470;
+      --border:  #ecddd5;
+      --shadow:  0 4px 24px rgba(44,42,40,0.08);
+      --shadow-hover: 0 8px 36px rgba(44,42,40,0.14);
+      --radius:  18px;
+    }
+
+    /* ── Reset & Base ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); min-height: 100vh; }
+
+    /* ── Header ─────────────────────────────────────────────────────── */
+    .site-header { background: var(--warm-white); border-bottom: 1.5px solid var(--border); padding: 48px 24px 36px; text-align: center; position: relative; }
+    .site-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 700; color: var(--charcoal); line-height: 1.1; cursor: pointer; }
+    .site-header h1 span { color: var(--rust); }
+
+    /* ── Filter Bar ──────────────────────────────────────────────────── */
+    .filter-section { background: var(--warm-white); border-bottom: 1.5px solid var(--border); padding: 20px 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(44,42,40,0.06); }
+    .filter-inner { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; }
+    .filter-group { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 150px; }
+    .filter-group label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+    /* FIXED PILL SHAPE LOGIC */
+    .radio-group { display: flex; gap: 8px; flex-wrap: nowrap; }
+    .radio-pill { cursor: pointer; }
+    .radio-pill input[type="radio"] { display: none; }
+    .radio-pill span {
+      display: inline-block; padding: 10px 20px; border: 1.5px solid var(--border); border-radius: 50px;
+      font-size: 0.85rem; font-weight: 600; color: var(--muted); background: var(--cream); transition: all 0.2s ease; white-space: nowrap; text-align: center;
+    }
+    .radio-pill input[type="radio"]:checked + span { background: var(--rust); border-color: var(--rust); color: #fff; }
+
+    select, .wm-input { appearance: none; background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7470' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 36px 10px 14px; font-family: inherit; font-size: 0.9rem; color: var(--charcoal); }
+
+    .wm-input { background: var(--cream); padding: 10px 14px; width: 100%; }
+    .wm-input:focus { outline: none; border-color: var(--sage); }
+
+    /* Toggle Switch */
+    .toggle-label { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--cream); font-size: 0.9rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .toggle-label input { display: none; }
+    .toggle-track { width: 34px; height: 20px; background: var(--border); border-radius: 100px; position: relative; transition: background 0.2s; flex-shrink: 0; }
+    .toggle-track::after { content: ''; position: absolute; width: 14px; height: 14px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: 0.2s; }
+    .toggle-label input:checked ~ .toggle-track { background: var(--sage); }
+    .toggle-label input:checked ~ .toggle-track::after { transform: translateX(14px); }
+
+    /* ── Cards Grid ──────────────────────────────────────────────────── */
+    .cards-grid { max-width: 1200px; margin: 40px auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .date-card { background: #fff; border-radius: var(--radius); border: 1.5px solid var(--border); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.22s ease; cursor: pointer; }
+    .date-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .card-color-bar { height: 6px; width: 100%; }
+    .card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: var(--charcoal); }
+    .budget-badge { background: var(--blush-light); color: var(--rust); font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 100px; float: right; }
+
+    .card-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--border); }
+    .meta-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--cream); color: var(--muted); }
+    .meta-pill.season-tag { color: #8a6e3a; border-color: #e6d8b3; background: #fdfaf4; }
+
+    /* ── Detail View & AI Wingman ────────────────────────────────────── */
+    .hidden { display: none !important; }
+    .detail-container { max-width: 800px; margin: 40px auto; padding: 40px; background: #fff; border-radius: var(--radius); border: 1.5px solid var(--border); box-shadow: var(--shadow); }
+    .back-btn { display: inline-block; margin-bottom: 20px; color: var(--rust); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+    .wingman-section { margin-top: 40px; padding: 24px; background: var(--cream); border-radius: 16px; border: 1px solid var(--border); }
+    .wingman-section h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .wm-controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+    /* Custom Green Slider */
+    .slider-container { grid-column: 1 / -1; margin-top: 10px; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+    input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #2e7d32; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: var(--border); border-radius: 5px; }
+    input[type=range]:focus { outline: none; }
+
+    /* Message Area */
+    .wm-message-box { position: relative; padding: 20px; background: #fff; border: 1.5px dashed var(--border); border-radius: 12px; min-height: 80px; transition: all 0.3s ease; }
+    .wm-text { font-size: 1.1rem; color: var(--charcoal); line-height: 1.5; transition: all 0.3s ease; }
+
+    /* The Faded State */
+    .wm-text.faded { opacity: 0.4; filter: blur(0.5px); user-select: none; }
+
+    .wm-actions { margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px; }
+    .btn { padding: 10px 20px; border-radius: 100px; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: 0.2s; }
+    .btn-confirm { background: var(--sage); color: #fff; }
+    .btn-copy { background: var(--charcoal); color: #fff; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* Loading Spinner */
+    .loader { border: 3px solid var(--border); border-top: 3px solid var(--rust); border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: none; margin: 0 auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) { .filter-inner { flex-direction: column; align-items: stretch; } .wm-controls-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <p class="header-eyebrow">Rexburg, Idaho · BYU-I</p>
+  <h1 onclick="showGallery()">Rexburg <span>Date Ideas</span></h1>
+</header>
+
+<div id="gallery-view">
+  <section class="filter-section">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <label>Car Access</label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="car" value="any" checked /> <span>ANY</span></label>
+          <label class="radio-pill"><input type="radio" name="car" value="car" /> <span>🚗 HAS CAR</span></label>
+          <label class="radio-pill"><input type="radio" name="car" value="nocar" /> <span>🚶 NO CAR</span></label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label for="filter-budget">Budget</label>
+        <select id="filter-budget">
+          <option value="any">Any Budget</option>
+          <option value="$">$ — Under $10</option>
+          <option value="$$">$$ — $10–$25</option>
+          <option value="$$$">$$$ — $25+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="any">All Categories</option>
+          <option value="Outdoor">🌿 Outdoor</option>
+          <option value="Food">🍦 Food</option>
+          <option value="Games/Activities">🎳 Games</option>
+          <option value="At Home">🏠 At Home</option>
+          <option value="Spiritual">✨ Spiritual</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-season">Season</label>
+        <select id="filter-season">
+          <option value="All">All seasons</option>
+          <option value="Spring">🌸 Spring</option>
+          <option value="Summer">🏖️ Summer</option>
+          <option value="Fall">🍂 Fall</option>
+          <option value="Winter">❄️ Winter</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Discounts</label>
+        <label class="toggle-label">
+          <input type="checkbox" id="filter-student" />
+          <span class="toggle-track"></span>
+          SHOW ONLY DISCOUNTS
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width:1200px; margin:20px auto; padding:0 24px;">
+    <p id="results-count" style="font-size:0.9rem; color:var(--muted);"></p>
+  </div>
+
+  <main class="cards-grid" id="cards-grid"></main>
+</div>
+
+<div id="detail-view" class="hidden">
+  <div class="detail-container">
+    <a class="back-btn" onclick="showGallery()">← Back to Dates</a>
+    <div id="detail-content-target"></div>
+
+    <div class="wingman-section">
+      <h3>✨ AI Wingman: Draft Your Text</h3>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 20px;">Tweak the settings and watch your custom invite update automatically.</p>
+
+      <div class="wm-controls-grid">
+        <select id="wm-gender" class="wm-input" onchange="triggerDebounce()">
+          <option value="someone">Asking out a...</option>
+          <option value="guy">Guy</option>
+          <option value="girl">Girl</option>
+        </select>
+        <input type="datetime-local" id="wm-time" class="wm-input" onchange="triggerDebounce()">
+        <input type="text" id="wm-context" class="wm-input" style="grid-column: 1 / -1;" placeholder="Any context? (e.g. met in CS class, love dogs)" oninput="triggerDebounce()">
+
+        <div class="slider-container">
+          <div class="slider-labels">
+            <span>Formal</span>
+            <span>Default</span>
+            <span>Casual</span>
+          </div>
+          <input type="range" id="wm-tone" min="1" max="100" value="50" oninput="triggerDebounce()">
+        </div>
+      </div>
+
+      <div class="wm-message-box" id="wm-box">
+        <div class="loader" id="wm-loader"></div>
+        <div id="wm-text" class="wm-text faded">Generating sample message...</div>
+      </div>
+
+      <div class="wm-actions">
+        <button id="wm-confirm-btn" class="btn btn-confirm" onclick="confirmMessage()">Confirm to Use</button>
+        <button id="wm-copy-btn" class="btn btn-copy hidden" onclick="copyMessage()">📋 Copy Text</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // 1. YOUR GOOGLE GEMINI API KEY
+  // ==========================================
+  const GEMINI_API_KEY = "AIzaSyDYGBPBBVwvDaMD5kNBqVjPMyBf8_VPArc";
+
+  // ==========================================
+  // 2. DATA
+  // ==========================================
+  const dateIdeas = [
+    { id: 1, name: "Mini Golf at FatCats", description: "Play a round of mini golf and arcade games.", location: "FatCats Rexburg", needsCar: true, budgetLevel: "$$", category: "Games/Activities", hasStudentDiscount: true, seasons: ["All Seaons"] },
+    { id: 2, name: "Ice Cream at Kiwi Loco", description: "Build your own frozen yogurt.", location: "Downtown Rexburg", needsCar: false, budgetLevel: "$", category: "Food", hasStudentDiscount: false, seasons: ["All Seaons"] },
+    { id: 3, name: "Porter Park Picnic", description: "Pack sandwiches and enjoy the park.", location: "Porter Park", needsCar: false, budgetLevel: "$", category: "Outdoor", hasStudentDiscount: false, seasons: ["Spring", "Summer"] },
+    { id: 4, name: "Sledding at Smith Park", description: "Classic winter sledding fun.", location: "Smith Park", needsCar: false, budgetLevel: "$", category: "Outdoor", hasStudentDiscount: false, seasons: ["Winter"] }
+  ];
+
+  const categoryIcons = { "Outdoor": "🌿", "Food": "🍦", "Games/Activities": "🎳", "At Home": "🏠", "Spiritual": "✨" };
+  const categoryColors = { "Outdoor": "#7aab8a", "Food": "#f4a97a", "Games/Activities": "#d96f3a", "At Home": "#a78bbd", "Spiritual": "#6aadcc" };
+  const seasonIcons = { "Spring": "🌸", "Summer": "🏖️", "Fall": "🍂", "Winter": "❄️", "All Seaons": "🗓️" };
+
+  let currentIdeaForAI = null; // Keeps track of what date we are looking at
+
+  // ==========================================
+  // 3. GALLERY & FILTERING LOGIC
+  // ==========================================
+  function getFilters() {
+    return {
+      car: document.querySelector('input[name="car"]:checked').value,
+      budget: document.getElementById('filter-budget').value,
+      category: document.getElementById('filter-category').value,
+      student: document.getElementById('filter-student').checked,
+      season: document.getElementById('filter-season').value
+    };
+  }
+
+  function renderCards() {
+    const filters = getFilters();
+    const filtered = dateIdeas.filter(idea => {
+      if (filters.car === 'car' && !idea.needsCar) return false;
+      if (filters.car === 'nocar' && idea.needsCar) return false;
+      if (filters.budget !== 'any' && idea.budgetLevel !== filters.budget) return false;
+      if (filters.category !== 'any' && idea.category !== filters.category) return false;
+      if (filters.student && !idea.hasStudentDiscount) return false;
+      if (filters.season !== 'All' && !idea.seasons.includes("All Seaons") && !idea.seasons.includes(filters.season)) return false;
+      return true;
+    });
+
+    document.getElementById('results-count').innerHTML = `<strong>${filtered.length}</strong> date ideas found`;
+
+    const grid = document.getElementById('cards-grid');
+    grid.innerHTML = filtered.map(idea => `
+        <article class="date-card" onclick="openDetail(${idea.id})">
+          <div class="card-color-bar" style="background:${categoryColors[idea.category] || '#d96f3a'}"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <h2 class="card-title">${idea.name}</h2>
+              <span class="budget-badge">${idea.budgetLevel}</span>
+            </div>
+            <p class="card-desc">${idea.description}</p>
+            <div class="card-meta">
+              <span class="meta-pill">${idea.needsCar ? '🚗 Needs Car' : '🚶 Walkable'}</span>
+              <span class="meta-pill">${categoryIcons[idea.category] || '📍'} ${idea.category}</span>
+              ${idea.seasons.map(s => `<span class="meta-pill season-tag">${seasonIcons[s] || '🗓️'} ${s}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+  }
+
+  ['filter-budget', 'filter-category', 'filter-student', 'filter-season'].forEach(id =>
+          document.getElementById(id).addEventListener('change', renderCards));
+  document.querySelectorAll('input[name="car"]').forEach(r => r.addEventListener('change', renderCards));
+  renderCards();
+
+  // ==========================================
+  // 4. VIEW NAVIGATION
+  // ==========================================
+  function openDetail(id) {
+    const idea = dateIdeas.find(i => i.id === id);
+    currentIdeaForAI = idea; // Save for the AI prompt
+
+    // Build detail header
+    document.getElementById('detail-content-target').innerHTML = `
+        <h1 style="font-family:'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px;">${idea.name}</h1>
+        <p style="font-size: 1.2rem; color: var(--muted); margin-bottom: 20px;">${idea.description}</p>
+        <div style="display:flex; gap: 10px; margin-bottom: 10px;">
+          <span class="meta-pill" style="border-color:var(--sage); background:var(--sage-light); color:#3a8a5a;">📍 ${idea.location}</span>
+          <span class="meta-pill" style="border-color:var(--rust); background:var(--blush-light); color:var(--rust);">${idea.budgetLevel}</span>
+        </div>
+        <hr style="border:0; border-top: 1.5px solid var(--border); margin: 30px 0;">
+      `;
+
+    // Reset Wingman UI
+    resetWingmanUI();
+
+    // Show view
+    document.getElementById('gallery-view').classList.add('hidden');
+    document.getElementById('detail-view').classList.remove('hidden');
+    window.scrollTo(0,0);
+
+    // Generate the initial transparent message immediately
+    triggerDebounce();
+  }
+
+  function showGallery() {
+    document.getElementById('detail-view').classList.add('hidden');
+    document.getElementById('gallery-view').classList.remove('hidden');
+  }
+
+  // ==========================================
+  // 5. AI WINGMAN LOGIC
+  // ==========================================
+  let typingTimer;
+  const doneTypingInterval = 1500; // Timer to protect you from the 429 quota error
+
+  function triggerDebounce() {
+    // Clear previous timer if user is still tweaking settings
+    clearTimeout(typingTimer);
+
+    // Make text faded to show it's updating, hide confirm/copy buttons
+    document.getElementById('wm-text').classList.add('faded');
+    document.getElementById('wm-confirm-btn').classList.remove('hidden');
+    document.getElementById('wm-copy-btn').classList.add('hidden');
+    document.getElementById('wm-confirm-btn').disabled = true;
+    document.getElementById('wm-confirm-btn').innerText = "Generating...";
+
+    // Start new countdown
+    typingTimer = setTimeout(fetchAIResponse, doneTypingInterval);
+  }
+
+  async function fetchAIResponse() {
+    if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_API_KEY_HERE") {
+      document.getElementById('wm-text').innerText = "⚠️ Please add your Gemini API Key in the code to test the AI Wingman.";
+      return;
+    }
+
+    const gender = document.getElementById('wm-gender').value;
+    const time = document.getElementById('wm-time').value;
+    const context = document.getElementById('wm-context').value;
+    const toneValue = document.getElementById('wm-tone').value;
+
+    // Translate 1-100 tone to a description for the AI
+    let toneDesc = "friendly and casual";
+
+    if (toneValue < 10) toneDesc = "very professional, safe, and extremely polite";
+    else if (toneValue < 20) toneDesc = "respectful, sincere, and thoughtful";
+    else if (toneValue < 30) toneDesc = "polite, formal, and respectful";
+    else if (toneValue < 50) toneDesc = "friendly, casual, and easy-going";
+    else if (toneValue < 60) toneDesc = "enthusiastic, warm, and engaging";
+    else if (toneValue < 80) toneDesc = "playful, confident, and slightly flirty";
+    else if (toneValue < 90) toneDesc = "bold, charming, and very charismatic";
+
+    const prompt = `
+    SYSTEM INSTRUCTION: You are an expert dating wingman helping a BYU-Idaho college student text someone to ask them out.
+    Write a single, short SMS message (max 160 characters) to ask a ${gender} on a date to ${currentIdeaForAI.name}.
+    
+    ROLE: 
+    You are a supportive, confident, and socially-aware peer. You aren't "cheesy"—you are authentic and clear about your intentions.
+
+    CONTEXT: 
+    The user is a student at BYU-Idaho in Rexburg. The culture is polite, wholesome, and centered on shared interests. 
+    ${time ? `Suggest this specific date/time: ${time}.` : 'Leave the timing open-ended to see when they are free.'}
+    ${context ? `Incorporate this specific detail naturally: "${context}".` : ''}
+
+    FORMAT: 
+    The tone should be ${toneDesc}.
+    Do not include quotation marks, hashtags, or placeholder brackets. Just the text message.
+    ${gender === 'girl' ? 'Include 1-2 tasteful emojis to keep it friendly.' : 'Keep it direct and low-key with no emojis.'}
+
+    CONSTRAINTS: 
+    Avoid being overly aggressive or "pick-up artist" style. 
+    Keep it respectful and appropriate for the BYU-I student code of conduct.
+    Make sure the invitation to ${currentIdeaForAI.name} sounds like a fun, low-pressure way to get to know each other.
+`;
+
+    try {
+      // THE FIX: Using the active 2026 free-tier model (Gemini 2.5 Flash-Lite)
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { maxOutputTokens: 60, temperature: 0.7 }
+        })
+      });
+
+      // DEBUGGING CHECK
+      if (!response.ok) {
+        const errorDetails = await response.json();
+        console.error("Gemini API Error Detail:", errorDetails);
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const generatedText = data.candidates[0].content.parts[0].text.trim();
+
+      // Update UI
+      document.getElementById('wm-text').innerText = generatedText;
+      document.getElementById('wm-confirm-btn').disabled = false;
+      document.getElementById('wm-confirm-btn').innerText = "Confirm to Use";
+
+    } catch (error) {
+      console.error("Full Error Object:", error);
+      document.getElementById('wm-text').innerText = "Oops! The AI is taking a break. Check the console (F12) for details.";
+    }
+  }
+
+  function confirmMessage() {
+    // Remove the fade effect to make it solid
+    document.getElementById('wm-text').classList.remove('faded');
+
+    // Swap buttons
+    document.getElementById('wm-confirm-btn').classList.add('hidden');
+    document.getElementById('wm-copy-btn').classList.remove('hidden');
+  }
+
+  function copyMessage() {
+    const textToCopy = document.getElementById('wm-text').innerText;
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      const btn = document.getElementById('wm-copy-btn');
+      btn.innerText = "✅ Copied!";
+      btn.style.background = "var(--sage)";
+      setTimeout(() => {
+        btn.innerText = "📋 Copy Text";
+        btn.style.background = "var(--charcoal)";
+      }, 2000);
+    });
+  }
+
+  function resetWingmanUI() {
+    // Clear inputs when opening a new date idea
+    document.getElementById('wm-gender').value = "someone";
+    document.getElementById('wm-time').value = "";
+    document.getElementById('wm-context').value = "";
+    document.getElementById('wm-tone').value = "50";
+
+    // Reset text state
+    const wmText = document.getElementById('wm-text');
+    wmText.innerText = "Generating sample message...";
+    wmText.classList.add('faded');
+
+    // Reset buttons
+    document.getElementById('wm-confirm-btn').classList.remove('hidden');
+    document.getElementById('wm-confirm-btn').disabled = true;
+    document.getElementById('wm-confirm-btn').innerText = "Generating...";
+    document.getElementById('wm-copy-btn').classList.add('hidden');
+  }
+</script>
+</body>
+</html>
